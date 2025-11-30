@@ -1,0 +1,142 @@
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T18:01:10.383Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T18:01:10.393Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T18:01:30.210Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T18:01:32.364Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T18:01:32.421Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T18:01:32.439Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T18:01:34.577Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T18:01:34.579Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T18:29:21.793Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T18:29:33.476Z] Running auto auth
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T18:29:33.514Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T18:29:33.516Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[info] 
+=== Hosting Setup Actuation
+[debug] [2025-11-29T18:29:33.522Z] >>> [apiv2][query] GET https://www.gstatic.com/firebasejs/releases.json [none]
+[debug] [2025-11-29T18:29:33.617Z] <<< [apiv2][status] GET https://www.gstatic.com/firebasejs/releases.json 200
+[debug] [2025-11-29T18:29:33.617Z] <<< [apiv2][body] GET https://www.gstatic.com/firebasejs/releases.json {"current":{"version":"12.6.0","browserURL":"https://www.gstatic.com/firebasejs/12.6.0/firebase.js","packageURL":"https://www.gstatic.com/firebasejs/12.6.0/firebase.tgz"},"live":{"version":"12.6","browserURL":"https://www.gstatic.com/firebasejs/live/12.6/firebase.js","packageURL":"https://www.gstatic.com/firebasejs/live/12.6/firebase.tgz"},"components":{"ai":"https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js","analytics":"https://www.gstatic.com/firebasejs/12.6.0/firebase-analytics.js","app":"https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js","app-check":"https://www.gstatic.com/firebasejs/12.6.0/firebase-app-check.js","auth":"https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js","auth/cordova":"https://www.gstatic.com/firebasejs/12.6.0/firebase-auth/cordova.js","auth/web-extension":"https://www.gstatic.com/firebasejs/12.6.0/firebase-auth/web-extension.js","functions":"https://www.gstatic.com/firebasejs/12.6.0/firebase-functions.js","firestore":"https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js","firestore/lite":"https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore/lite.js","installations":"https://www.gstatic.com/firebasejs/12.6.0/firebase-installations.js","storage":"https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js","performance":"https://www.gstatic.com/firebasejs/12.6.0/firebase-performance.js","remote-config":"https://www.gstatic.com/firebasejs/12.6.0/firebase-remote-config.js","messaging":"https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging.js","messaging/sw":"https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging/sw.js","database":"https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js","data-connect":"https://www.gstatic.com/firebasejs/12.6.0/firebase-data-connect.js","firestore.memory":"https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.memory.js"}}
+[info] ✔  Wrote dist/index.html 
+[info] ✔  Wrote configuration info to firebase.json 
+[info] ✔  Wrote project information to .firebaserc 
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:17:53.567Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:18:05.001Z] Running auto auth
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:18:14.634Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:18:14.634Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:18:14.647Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:18:14.651Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[debug] [2025-11-29T21:18:14.655Z] No OAuth tokens found
+[debug] [2025-11-29T21:18:14.667Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=1000
+[debug] [2025-11-29T21:18:15.193Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2025-11-29T21:18:15.193Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:18:25.063Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:18:25.063Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:18:25.074Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:18:25.075Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[debug] [2025-11-29T21:18:25.083Z] No OAuth tokens found
+[debug] [2025-11-29T21:18:25.083Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/nextgenhome-daae4/services/cloudresourcemanager.googleapis.com [none]
+[debug] [2025-11-29T21:18:25.083Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/nextgenhome-daae4/services/cloudresourcemanager.googleapis.com x-goog-quota-user=projects/nextgenhome-daae4
+[debug] [2025-11-29T21:18:26.491Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/nextgenhome-daae4/services/cloudresourcemanager.googleapis.com 200
+[debug] [2025-11-29T21:18:26.494Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/nextgenhome-daae4/services/cloudresourcemanager.googleapis.com [omitted]
+[debug] [2025-11-29T21:18:26.517Z] No OAuth tokens found
+[debug] [2025-11-29T21:18:26.520Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/nextgenhome-daae4 [none]
+[debug] [2025-11-29T21:18:27.368Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/nextgenhome-daae4 200
+[debug] [2025-11-29T21:18:27.376Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/nextgenhome-daae4 {"projectNumber":"533601655997","projectId":"nextgenhome-daae4","lifecycleState":"ACTIVE","name":"NextGenHome","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2025-11-03T06:19:55.080164Z"}
+[info] Updating Studio Workspace active project to match Firebase CLI 'nextgenhome-daae4'
+[error] Failed to update Firebase Project for Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[info] Now using project nextgenhome-daae4
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:18:38.564Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:18:38.565Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:18:38.585Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:18:38.585Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[debug] [2025-11-29T21:18:38.589Z] No OAuth tokens found
+[debug] [2025-11-29T21:18:38.590Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/nextgenhome-daae4/webApps pageSize=100
+[debug] [2025-11-29T21:18:38.930Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/nextgenhome-daae4/webApps 200
+[debug] [2025-11-29T21:18:38.930Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/nextgenhome-daae4/webApps {}
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:18:59.816Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:18:59.821Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:18:59.838Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:18:59.838Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[debug] [2025-11-29T21:18:59.841Z] No OAuth tokens found
+[debug] [2025-11-29T21:18:59.841Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1beta1/projects/nextgenhome-daae4/webApps [none]
+[debug] [2025-11-29T21:18:59.841Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/nextgenhome-daae4/webApps {"displayName":"NextGenHome"}
+[debug] [2025-11-29T21:19:01.506Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1beta1/projects/nextgenhome-daae4/webApps 200
+[debug] [2025-11-29T21:19:01.506Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/nextgenhome-daae4/webApps {"name":"operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz"}
+[debug] [2025-11-29T21:19:01.513Z] No OAuth tokens found
+[debug] [2025-11-29T21:19:01.513Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz [none]
+[debug] [2025-11-29T21:19:01.850Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz 200
+[debug] [2025-11-29T21:19:01.850Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz {"name":"operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz"}
+[debug] [2025-11-29T21:19:02.352Z] [Create Web app Poller] Retrying task index 0
+[debug] [2025-11-29T21:19:02.353Z] No OAuth tokens found
+[debug] [2025-11-29T21:19:02.354Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz [none]
+[debug] [2025-11-29T21:19:02.751Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz 200
+[debug] [2025-11-29T21:19:02.751Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz {"name":"operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz"}
+[debug] [2025-11-29T21:19:03.754Z] [Create Web app Poller] Retrying task index 0
+[debug] [2025-11-29T21:19:03.755Z] No OAuth tokens found
+[debug] [2025-11-29T21:19:03.756Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz [none]
+[debug] [2025-11-29T21:19:04.067Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz 200
+[debug] [2025-11-29T21:19:04.067Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz {"name":"operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz"}
+[debug] [2025-11-29T21:19:06.069Z] [Create Web app Poller] Retrying task index 0
+[debug] [2025-11-29T21:19:06.070Z] No OAuth tokens found
+[debug] [2025-11-29T21:19:06.070Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz [none]
+[debug] [2025-11-29T21:19:06.520Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz 200
+[debug] [2025-11-29T21:19:06.521Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz {"name":"operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz"}
+[debug] [2025-11-29T21:19:10.523Z] [Create Web app Poller] Retrying task index 0
+[debug] [2025-11-29T21:19:10.526Z] No OAuth tokens found
+[debug] [2025-11-29T21:19:10.529Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz [none]
+[debug] [2025-11-29T21:19:10.882Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz 200
+[debug] [2025-11-29T21:19:10.882Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz {"name":"operations/workflows/ZWNmOTczNGEtNDVkZC00ODFlLWE3ZjYtZWY3NzIwYzRjMzkz","done":true,"response":{"@type":"type.googleapis.com/google.firebase.service.v1beta1.WebApp","name":"projects/nextgenhome-daae4/webApps/1:533601655997:web:abcc4b07b16771c502abd4","appId":"1:533601655997:web:abcc4b07b16771c502abd4","displayName":"NextGenHome","projectId":"nextgenhome-daae4","webId":"Yzk2MDZlYzAtOThiNS00NDQ1LWE0ZTctMDhiNTRhZDE0ODE4","apiKeyId":"a05dc611-fd3f-489c-af4a-326f0c430c15","state":"ACTIVE","expireTime":"1970-01-01T00:00:00Z","etag":"1_7d80295f-314a-44bf-9c15-f7301c67bf95"}}
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:19:20.001Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:19:20.001Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-11-29T21:19:20.022Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-11-29T21:19:20.022Z] > authorizing via signed-in user (gorantlatarunsai@gmail.com)
+[debug] [2025-11-29T21:19:20.023Z] No OAuth tokens found
+[debug] [2025-11-29T21:19:20.027Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/nextgenhome-daae4/webApps pageSize=100
+[debug] [2025-11-29T21:19:20.372Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/nextgenhome-daae4/webApps 200
+[debug] [2025-11-29T21:19:20.373Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/nextgenhome-daae4/webApps {"apps":[{"name":"projects/nextgenhome-daae4/webApps/1:533601655997:web:abcc4b07b16771c502abd4","appId":"1:533601655997:web:abcc4b07b16771c502abd4","displayName":"NextGenHome","projectId":"nextgenhome-daae4","webId":"Yzk2MDZlYzAtOThiNS00NDQ1LWE0ZTctMDhiNTRhZDE0ODE4","apiKeyId":"a05dc611-fd3f-489c-af4a-326f0c430c15","state":"ACTIVE","expireTime":"1970-01-01T00:00:00Z","etag":"1_7d80295f-314a-44bf-9c15-f7301c67bf95"}]}
+[debug] [2025-11-29T21:19:20.376Z] No OAuth tokens found
+[debug] [2025-11-29T21:19:20.376Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:533601655997:web:abcc4b07b16771c502abd4/config [none]
+[debug] [2025-11-29T21:19:21.089Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:533601655997:web:abcc4b07b16771c502abd4/config 200
+[debug] [2025-11-29T21:19:21.091Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:533601655997:web:abcc4b07b16771c502abd4/config {"projectId":"nextgenhome-daae4","appId":"1:533601655997:web:abcc4b07b16771c502abd4","storageBucket":"nextgenhome-daae4.firebasestorage.app","apiKey":"AIzaSyC4ES0Nd7o-CsjiEPBFeXhPv1E5lVH2HF4","authDomain":"nextgenhome-daae4.firebaseapp.com","messagingSenderId":"533601655997","measurementId":"G-5H5Z846XFH","projectNumber":"533601655997","version":"2"}

@@ -1,268 +1,193 @@
 
-import React, { useState, useContext, useEffect } from 'react';
+import React, { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Typography,
-  Button,
-  Paper,
-  Grid,
-  TextField,
+  Container,
   Box,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
+  TextField,
+  Button,
+  Typography,
+  Paper,
+  CircularProgress
 } from '@mui/material';
-import { AuthContext } from '../context/AuthContext';
+import { auth, RecaptchaVerifier } from '../firebase';
+import { signInWithEmailAndPassword, signInWithPhoneNumber, onAuthStateChanged } from "firebase/auth";
 import { NotificationContext } from '../context/NotificationContext';
-import { locationData } from '../data/locations';
 
 const LoginPage = () => {
   const navigate = useNavigate();
-  const { login } = useContext(AuthContext);
   const { showNotification } = useContext(NotificationContext);
-  const [isRegistering, setIsRegistering] = useState(false);
-
-  // Form fields state
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [fullName, setFullName] = useState('');
-  const [propertyType, setPropertyType] = useState('');
-  const [propertyArea, setPropertyArea] = useState('');
-  const [selectedState, setSelectedState] = useState('');
-  const [selectedCity, setSelectedCity] = useState('');
-  const [cities, setCities] = useState([]);
-  const [isOtherState, setIsOtherState] = useState(false);
+  const [phone, setPhone] = useState('');
+  const [otp, setOtp] = useState('');
+  const [confirmationResult, setConfirmationResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
 
-  const clearForm = () => {
-    setEmail('');
-    setPassword('');
-    setFullName('');
-    setPropertyType('');
-    setPropertyArea('');
-    setSelectedState('');
-    setSelectedCity('');
-    setCities([]);
-    setIsOtherState(false);
-  };
-
-  useEffect(() => {
-    if (selectedState && selectedState !== 'Other') {
-      setCities(locationData[selectedState] || []);
-      setSelectedCity('');
-      setIsOtherState(false);
-    } else if (selectedState === 'Other') {
-      setCities([]);
-      setSelectedCity('');
-      setIsOtherState(true);
-    }
-  }, [selectedState]);
-
-  const handleLogin = () => {
-    if (!email || !password) {
-      showNotification('Please enter your email and password.', 'error');
-      return;
-    }
-    const users = JSON.parse(localStorage.getItem('users')) || [];
-    const user = users.find((u) => u.email === email && u.password === password);
-
-    if (user) {
-      login(user);
-      showNotification(`Welcome back, ${user.fullName}!`);
-      navigate(user.role === 'admin' ? '/admin' : '/');
-    } else {
-      showNotification('Invalid email or password.', 'error');
+  const generateRecaptcha = () => {
+    if (!window.recaptchaVerifier) {
+        window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+            'size': 'invisible',
+            'callback': (response) => {
+                // reCAPTCHA solved, allow signInWithPhoneNumber.
+            }
+        });
     }
   };
 
-  const handleRegister = () => {
-    if (!email || !password || !fullName || !propertyType || !propertyArea || !selectedState || !selectedCity) {
-      showNotification('Please fill out all fields.', 'error');
-      return;
-    }
-    const users = JSON.parse(localStorage.getItem('users')) || [];
-    if (users.find((u) => u.email === email)) {
-      showNotification('An account with this email already exists.', 'error');
-      return;
-    }
-
-    const newUser = {
-      email,
-      password, // In a real app, this should be hashed
-      fullName,
-      propertyType,
-      propertyArea,
-      state: selectedState,
-      city: selectedCity,
-      role: 'user',
-    };
-    users.push(newUser);
-    localStorage.setItem('users', JSON.stringify(users));
-    login(newUser);
-    showNotification('Account created successfully!');
-    navigate('/');
-  };
-
-  const handleSubmit = (e) => {
+  const handleSendOtp = async (e) => {
     e.preventDefault();
-    if (isRegistering) {
-      handleRegister();
-    } else {
-      handleLogin();
+    setLoading(true);
+    generateRecaptcha();
+    const appVerifier = window.recaptchaVerifier;
+    try {
+      const result = await signInWithPhoneNumber(auth, `+${phone}`, appVerifier);
+      setConfirmationResult(result);
+      setOtpSent(true);
+      showNotification('OTP sent successfully!', 'success');
+    } catch (error) {
+      console.error('Error sending OTP: ', error);
+      showNotification('Error sending OTP. Please try again.', 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await confirmationResult.confirm(otp);
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+            if (user.email === 'admin@gmail.com') {
+                navigate('/admin');
+            } else {
+                navigate('/user');
+            }
+        }
+      });
+      showNotification('Login successful!', 'success');
+    } catch (error) {
+      console.error('Error verifying OTP: ', error);
+      showNotification('Invalid OTP. Please try again.', 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEmailLogin = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      if (user.email === 'admin@gmail.com') {
+        navigate('/admin');
+      } else {
+        navigate('/user');
+      }
+      showNotification('Login successful!', 'success');
+    } catch (error) {
+      console.error('Error signing in: ', error);
+      showNotification(error.message, 'error');
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <Box
-      sx={{
-        flexGrow: 1, // Allow the box to grow and fill the space
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: '100%',
-        p: { xs: 2, sm: 3, md: 4 },
-      }}
-    >
-      <Paper
-        elevation={3}
-        sx={{
-          p: { xs: 3, md: 4 },
-          backgroundColor: 'rgba(255, 255, 255, 0.9)',
-          borderRadius: '15px',
-          width: '100%',
-          maxWidth: isRegistering ? '700px' : '400px',
-          transition: 'max-width 0.4s ease-in-out',
-        }}
-      >
-        <Typography component="h1" variant="h4" color="primary" gutterBottom align="center">
-          {isRegistering ? 'Create Account' : 'Login'}
-        </Typography>
-        <Box component="form" onSubmit={handleSubmit} sx={{ mt: 1 }}>
-          <Grid container spacing={2}>
-            {isRegistering && (
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  label="Full Name"
-                  variant="outlined"
-                  fullWidth
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                />
-              </Grid>
-            )}
-            <Grid item xs={12} sm={isRegistering ? 6 : 12}>
-              <TextField
-                label="Email Address"
-                variant="outlined"
-                fullWidth
+    <Container component="main" maxWidth="sm">
+      <Paper elevation={6} sx={{ mt: 8, p: 4, display: 'flex', flexDirection: 'column', alignItems: 'center', borderRadius: 2 }}>
+        <Typography component="h1" variant="h5">Login</Typography>
+        <Box component="form" onSubmit={handleEmailLogin} sx={{ mt: 1 }}>
+          <TextField
+            margin="normal"
+            required
+            fullWidth
+            id="email"
+            label="Email Address"
+            name="email"
+            autoComplete="email"
+            autoFocus
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <TextField
+            margin="normal"
+            required
+            fullWidth
+            name="password"
+            label="Password"
+            type="password"
+            id="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <Button
+            type="submit"
+            fullWidth
+            variant="contained"
+            sx={{ mt: 3, mb: 2 }}
+            disabled={loading}
+          >
+            {loading ? <CircularProgress size={24} /> : 'Sign In with Email'}
+          </Button>
+        </Box>
+
+        <Typography variant="body2" sx={{ mt: 2 }}>OR</Typography>
+
+        {!otpSent ? (
+            <Box component="form" onSubmit={handleSendOtp} sx={{ mt: 1 }}>
+            <TextField
+                margin="normal"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </Grid>
-            <Grid item xs={12} sm={isRegistering ? 6 : 12}>
-              <TextField
-                label="Password"
-                type="password"
-                variant="outlined"
                 fullWidth
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </Grid>
-            {isRegistering && (
-              <>
-                <Grid item xs={12} sm={6}>
-                  <TextField
-                    label="Property Type"
-                    variant="outlined"
-                    fullWidth
-                    required
-                    value={propertyType}
-                    onChange={(e) => setPropertyType(e.target.value)}
-                  />
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <TextField
-                    label="Property Area (sq. ft.)"
-                    variant="outlined"
-                    fullWidth
-                    required
-                    value={propertyArea}
-                    onChange={(e) => setPropertyArea(e.target.value)}
-                  />
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <FormControl fullWidth required>
-                    <InputLabel>State</InputLabel>
-                    <Select
-                      value={selectedState}
-                      onChange={(e) => setSelectedState(e.target.value)}
-                      label="State"
-                    >
-                      {Object.keys(locationData).map((state) => (
-                        <MenuItem key={state} value={state}>
-                          {state}
-                        </MenuItem>
-                      ))}
-                      <MenuItem value="Other">Other</MenuItem>
-                    </Select>
-                  </FormControl>
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  {isOtherState ? (
-                    <TextField
-                      label="City"
-                      variant="outlined"
-                      fullWidth
-                      required
-                      value={selectedCity}
-                      onChange={(e) => setSelectedCity(e.target.value)}
-                    />
-                  ) : (
-                    <FormControl fullWidth required disabled={!selectedState}>
-                      <InputLabel>City</InputLabel>
-                      <Select
-                        value={selectedCity}
-                        onChange={(e) => setSelectedCity(e.target.value)}
-                        label="City"
-                      >
-                        {cities.map((city) => (
-                          <MenuItem key={city} value={city}>
-                            {city}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    </FormControl>
-                  )}
-                </Grid>
-              </>
-            )}
-            <Grid item xs={12}>
-              <Button
+                id="phone"
+                label="Phone Number (e.g., 91xxxxxxxxxx)"
+                name="phone"
+                autoComplete="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+            />
+            <Button
                 type="submit"
                 fullWidth
                 variant="contained"
-                color="primary"
-                sx={{ mt: 2, py: 1.5 }}
-              >
-                {isRegistering ? 'Register' : 'Login'}
-              </Button>
-            </Grid>
-            <Grid item xs={12} sx={{ textAlign: 'center', mt: 1 }}>
-              <Button onClick={() => { setIsRegistering(!isRegistering); clearForm(); }}>
-                {isRegistering
-                  ? 'Already have an account? Sign in'
-                  : "Don't have an account? Sign Up"}
-              </Button>
-            </Grid>
-          </Grid>
-        </Box>
+                sx={{ mt: 3, mb: 2 }}
+                disabled={loading}
+            >
+                {loading ? <CircularProgress size={24} /> : 'Send OTP'}
+            </Button>
+            </Box>
+        ) : (
+            <Box component="form" onSubmit={handleVerifyOtp} sx={{ mt: 1 }}>
+            <TextField
+                margin="normal"
+                required
+                fullWidth
+                id="otp"
+                label="Enter OTP"
+                name="otp"
+                value={otp}
+                onChange={(e) => setOtp(e.target.value)}
+            />
+            <Button
+                type="submit"
+                fullWidth
+                variant="contained"
+                sx={{ mt: 3, mb: 2 }}
+                disabled={loading}
+            >
+                {loading ? <CircularProgress size={24} /> : 'Verify OTP & Login'}
+            </Button>
+            </Box>
+        )}
+        <div id="recaptcha-container"></div>
       </Paper>
-    </Box>
+    </Container>
   );
 };
 

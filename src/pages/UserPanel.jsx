@@ -17,11 +17,12 @@ import {
   Chip,
   Button,
   InputAdornment,
+  CircularProgress,
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import { NotificationContext } from '../context/NotificationContext';
 import { db } from '../firebase';
-import { collection, onSnapshot } from 'firebase/firestore';
+import { collection, onSnapshot, query } from 'firebase/firestore';
 import renovatedPropertiesData from '../data/renovatedProperties.json';
 
 const UserPanel = () => {
@@ -31,35 +32,42 @@ const UserPanel = () => {
   const [filteredRecs, setFilteredRecs] = useState([]);
   const [renovatedProperties, setRenovatedProperties] = useState([]);
   const [filteredRenovated, setFilteredRenovated] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const [costFilter, setCostFilter] = useState('');
   const [sqYardFilter, setSqYardFilter] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    const unsubscribeRecs = onSnapshot(
-      collection(db, 'recommendations'),
-      (snapshot) => {
-        const recsData = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    setLoading(true);
+    const q = query(collection(db, 'recommendations'));
+    const unsubscribe = onSnapshot(
+      q,
+      (querySnapshot) => {
+        const recsData = querySnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
         setRecommendations(recsData);
-        setFilteredRecs(recsData);
+        setFilteredRecs(recsData); // Initialize filteredRecs
+        setLoading(false);
       },
       (error) => {
         console.error('Error fetching recommendations: ', error);
         showNotification('Error fetching recommendations.', 'error');
+        setLoading(false);
       }
     );
 
     setRenovatedProperties(renovatedPropertiesData);
     setFilteredRenovated(renovatedPropertiesData);
 
-    return () => unsubscribeRecs();
+    // Cleanup subscription on component unmount
+    return () => unsubscribe();
   }, [showNotification]);
 
   useEffect(() => {
+    // Filter recommendations
     let filtered = recommendations.filter(rec => 
-        rec.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        rec.description.toLowerCase().includes(searchQuery.toLowerCase())
+        (rec.title && rec.title.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (rec.description && rec.description.toLowerCase().includes(searchQuery.toLowerCase()))
     );
     if (costFilter) {
       const [min, max] = costFilter.split('-').map(Number);
@@ -71,8 +79,9 @@ const UserPanel = () => {
     }
     setFilteredRecs(filtered);
 
+    // Filter renovated properties
     let filteredRenovatedProps = renovatedProperties.filter(p => 
-        p.title.toLowerCase().includes(searchQuery.toLowerCase())
+        (p.title && p.title.toLowerCase().includes(searchQuery.toLowerCase()))
     );
     if (sqYardFilter) {
       const [min, max] = sqYardFilter.split('-').map(Number);
@@ -81,11 +90,16 @@ const UserPanel = () => {
       });
     }
     setFilteredRenovated(filteredRenovatedProps);
+
   }, [costFilter, sqYardFilter, searchQuery, recommendations, renovatedProperties]);
 
   const handleViewDetails = (id) => {
     navigate(`/details/${id}`);
   };
+  
+  if (loading) {
+    return <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}><CircularProgress /></Box>;
+  }
 
   return (
     <Box sx={{ flexGrow: 1, p: 4, backgroundColor: '#f9f9f9' }}>
@@ -95,7 +109,7 @@ const UserPanel = () => {
 
       <Paper sx={{ p: 3, mb: 5, borderRadius: 2, boxShadow: 3 }}>
         <Typography variant="h5" component="h2" gutterBottom>Available Services</Typography>
-        <Grid container spacing={2} sx={{ mb: 3 }}>
+         <Grid container spacing={2} sx={{ mb: 3 }}>
           <Grid item xs={12} sm={8}>
             <TextField
               fullWidth

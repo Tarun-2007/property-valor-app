@@ -15,7 +15,11 @@ import {
   ListItem,
   ListItemIcon,
   ListItemText,
-  Divider,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
 } from '@mui/material';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import { db } from '../firebase';
@@ -55,6 +59,10 @@ const DetailsPage = () => {
   const { showNotification } = useContext(NotificationContext);
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [open, setOpen] = useState(false);
+
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
 
   useEffect(() => {
     const fetchItem = async () => {
@@ -75,7 +83,6 @@ const DetailsPage = () => {
           });
         } else {
           // Fallback to local JSON data for projects
-          // Using == for type coercion just in case
           const project = renovatedPropertiesData.find(p => p.id == id);
           if (project) {
             setItem({
@@ -102,19 +109,11 @@ const DetailsPage = () => {
   }, [id, showNotification]);
 
   if (loading) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '80vh' }}>
-        <CircularProgress />
-      </Box>
-    );
+    return <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '80vh' }}><CircularProgress /></Box>;
   }
 
   if (!item) {
-    return (
-      <Typography variant="h5" align="center" sx={{ mt: 5, color: 'text.secondary' }}>
-        Item details are not available.
-      </Typography>
-    );
+    return <Typography variant="h5" align="center" sx={{ mt: 5, color: 'text.secondary' }}>Item details are not available.</Typography>;
   }
 
   return (
@@ -122,44 +121,51 @@ const DetailsPage = () => {
       <Paper sx={{ p: { xs: 2, md: 4 }, borderRadius: 3, boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)' }}>
         <Grid container spacing={4}>
           <Grid item xs={12} md={6}>
-            <CardMedia
-              component="img"
-              image={item.image || 'https://via.placeholder.com/600x400'}
-              alt={item.title}
-              sx={{ borderRadius: 2, width: '100%', height: 'auto' }}
-            />
+            <CardMedia component="img" image={item.image || 'https://via.placeholder.com/600x400'} alt={item.title} sx={{ borderRadius: 2, width: '100%', height: 'auto' }} />
           </Grid>
           <Grid item xs={12} md={6}>
             <Typography variant="h3" component="h1" gutterBottom sx={{ fontWeight: 'bold' }}>{item.title}</Typography>
             <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>{item.description || 'No description available.'}</Typography>
-
             <Typography variant="h5" sx={{ mt: 3, fontWeight: '500' }}><strong>Estimated Cost:</strong> {item.cost}</Typography>
-            
             <Box sx={{ mt: 4 }}>
               <Typography variant="h6" gutterBottom>Items & Inclusions</Typography>
               <List>
                 {item.items && item.items.map((neededItem, index) => (
                   <ListItem key={index} disableGutters>
-                    <ListItemIcon sx={{minWidth: '40px'}}>
-                      <CheckCircleOutlineIcon color="primary" />
-                    </ListItemIcon>
+                    <ListItemIcon sx={{minWidth: '40px'}}><CheckCircleOutlineIcon color="primary" /></ListItemIcon>
                     <ListItemText primary={neededItem} />
                   </ListItem>
                 ))}
               </List>
             </Box>
-
             <Box sx={{ mt: 4, display: 'flex', gap: 2 }}>
-                <Button variant="contained" color="primary" size="large">
+                <Button variant="contained" color="primary" size="large" onClick={item.type === 'recommendation' ? handleOpen : () => window.open(item.image, '_blank')}>
                     {item.type === 'recommendation' ? 'Request a Consultation' : 'Enquire Now'}
                 </Button>
-                 <Button variant="outlined" color="primary" size="large">
+                 <Button variant="outlined" color="primary" size="large" onClick={() => window.open(item.image, '_blank')}>
                     View Gallery
                 </Button>
             </Box>
           </Grid>
         </Grid>
       </Paper>
+
+      <Dialog open={open} onClose={handleClose}>
+        <DialogTitle>Contact for Consultation</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            For a consultation, please contact:
+            <br /><br />
+            <strong>Name:</strong> NextGen Home
+            <br />
+            <strong>Phone:</strong> +1 (555) 123-4567
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleClose}>Close</Button>
+        </DialogActions>
+      </Dialog>
+
     </Container>
   );
 };
